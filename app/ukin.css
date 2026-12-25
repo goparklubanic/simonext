@@ -1,0 +1,8 @@
+#list-kinerja thead tr th,
+#list-kinerja tbody tr td {
+    font-size: 10pt!important;
+    font-weight: normal;
+}
+#list-kinerja thead tr th:nth-child(1){
+    min-width: 150px!important;
+}
