@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 interface NilaiRow {
@@ -31,6 +32,7 @@ export default function NilaiKinerjaView() {
   const [rows, setRows] = useState<NilaiRow[] | null>(null);
   const [pjk, setPjk] = useState<PjkMap>({});
   const [error, setError] = useState(false);
+  const [tampilCetak, setTampilCetak] = useState(false);
 
   const muat = useCallback(async () => {
     setError(false);
@@ -61,7 +63,15 @@ export default function NilaiKinerjaView() {
               <label htmlFor="kategori" className="form-label fw-bold">
                 Kategori
               </label>
-              <select className="form-select" id="kategori" value={kategori} onChange={(e) => setKategori(e.target.value)}>
+              <select
+                className="form-select"
+                id="kategori"
+                value={kategori}
+                onChange={(e) => {
+                  setKategori(e.target.value);
+                  setTampilCetak(false);
+                }}
+              >
                 <option value="Sasaran">Sasaran</option>
                 <option value="Program">Program</option>
                 <option value="Kegiatan">Kegiatan</option>
@@ -72,7 +82,15 @@ export default function NilaiKinerjaView() {
               <label htmlFor="tahun" className="form-label fw-bold">
                 Tahun
               </label>
-              <select className="form-select" id="tahun" value={tahun} onChange={(e) => setTahun(e.target.value)}>
+              <select
+                className="form-select"
+                id="tahun"
+                value={tahun}
+                onChange={(e) => {
+                  setTahun(e.target.value);
+                  setTampilCetak(false);
+                }}
+              >
                 {[2026, 2027, 2028, 2029, 2030].map((th) => (
                   <option key={th} value={th}>
                     {th}
@@ -84,7 +102,15 @@ export default function NilaiKinerjaView() {
               <label htmlFor="triwulan" className="form-label fw-bold">
                 Triwulan
               </label>
-              <select className="form-select" id="triwulan" value={triwulan} onChange={(e) => setTriwulan(e.target.value)}>
+              <select
+                className="form-select"
+                id="triwulan"
+                value={triwulan}
+                onChange={(e) => {
+                  setTriwulan(e.target.value);
+                  setTampilCetak(false);
+                }}
+              >
                 {[1, 2, 3, 4].map((tw) => (
                   <option key={tw} value={tw}>
                     {tw}
@@ -92,10 +118,27 @@ export default function NilaiKinerjaView() {
                 ))}
               </select>
             </div>
-            <div className="col-md-3 d-flex align-items-end">
-              <button type="button" id="btn-tampilkan" className="btn btn-primary w-100" onClick={() => void muat()}>
+            <div className="col-md-3 d-flex align-items-end gap-2">
+              <button
+                type="button"
+                id="btn-tampilkan"
+                className="btn btn-primary flex-fill"
+                onClick={() => {
+                  setTampilCetak(true);
+                  void muat();
+                }}
+              >
                 Tampilkan
               </button>
+              {tampilCetak && (
+                <Link
+                  id="btn-cetak"
+                  className="btn btn-dark flex-fill"
+                  href={`/rensi/nilai-kinerja/cetak?${new URLSearchParams({ kategori, tahun, triwulan })}`}
+                >
+                  Cetak
+                </Link>
+              )}
             </div>
           </div>
         </section>
