@@ -1,7 +1,7 @@
 import NilaiKinerjaCetakView from "@/components/views/rensi/NilaiKinerjaCetakView";
 import { requirePageUser } from "@/lib/guard";
 
-/** Route "/rensi/nilai-kinerja/cetak" — standalone (untuk cetak), judul + tabel penilaian kinerja. */
+/** Route "/rensi/nilai-kinerja/cetak" — standalone, halaman unduhan penilaian kinerja (CSV/XLSX) + kembali. */
 export default async function NilaiKinerjaCetakPage({
   searchParams,
 }: {
